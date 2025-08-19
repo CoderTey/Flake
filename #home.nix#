@@ -1,0 +1,35 @@
+{ config, pkgs, ... }:
+
+let
+  configDir = "/home/tey/.config";
+in
+{
+  home.packages = with pkgs; [
+    neovim
+    tmux
+    kitty
+    ranger
+    fzf
+    ripgrep
+    bat
+    lf
+    wget
+    curl
+    pavucontrol
+    spotify
+    discord
+    zoom
+  ];
+
+  programs.fish.enable = true;
+
+
+  # Подключаем все остальные конфиги из ~/.config
+  home.file.".config".source = configDir;
+
+  programs.git = {
+    enable = true;
+    userName = "Tey";
+    userEmail = "skoptey1@gmail.com";
+  };
+}
